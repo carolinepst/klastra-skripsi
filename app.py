@@ -4,9 +4,7 @@ import torch
 import torch.nn as nn
 from transformers import AutoModel, AutoTokenizer
 
-# ==========================================
-# 1. KONFIGURASI HALAMAN & PATH MODEL
-# ==========================================
+#konfigurasi halaman Streamlit
 st.set_page_config(
     page_title="KLASTRA — Klasifikasi Cerita Rakyat Indonesia",
     page_icon="",
@@ -16,9 +14,7 @@ st.set_page_config(
 
 MODEL_PATH = "lstm_model.pth"
 
-# ==========================================
-# 2. CUSTOM CSS — MODERN NAVY BLUE & WHITE
-# ==========================================
+# custom CSS untuk mempercantik tampilan
 st.markdown(
     """
 <style>
@@ -277,9 +273,7 @@ button[kind="primary"]:hover {
 )
 
 
-# ==========================================
-# 3. ARSITEKTUR MODEL (SESUAI CHECKPOINT .PTH)
-# ==========================================
+# arsitektur model LSTM untuk klasifikasi kalimat
 class SentenceLSTM(nn.Module):
 
   def __init__(self, input_dim, hidden_dim, num_classes, dropout=0.3):
@@ -298,9 +292,7 @@ class SentenceLSTM(nn.Module):
     return self.fc(out)
 
 
-# ==========================================
-# 4. LOAD PIPELINE INDOBERT + SENTENCE-LSTM
-# ==========================================
+# fungsi untuk memuat pipeline klasifikasi cerita rakyat
 @st.cache_resource
 def load_klastra_pipeline(checkpoint_path):
   device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -343,9 +335,7 @@ def load_klastra_pipeline(checkpoint_path):
   return tokenizer, indobert, lstm_model, device, metadata
 
 
-# ==========================================
-# 5. SEGMENTASI KALIMAT & INFERENSI
-# ==========================================
+# fungsi untuk memisahkan teks menjadi kalimat-kalimat
 def split_sentences(text):
   text = re.sub(r"\s+", " ", text).strip()
   if not text:
@@ -389,9 +379,8 @@ def predict_cerita(teks, tokenizer, indobert, lstm_model, device, metadata):
   }
 
 
-# ==========================================
-# 6. DATA CONTOH & STATE MANAGEMENT
-# ==========================================
+# DATA CONTOH
+
 CONTOH_CERITA = {
     "Legenda": (
         "Dahulu kala di Bengkulu, hiduplah seorang putri cantik bernama Putri"
@@ -450,9 +439,11 @@ def bersihkan_teks():
   st.session_state.hasil_prediksi = None
 
 
-# ==========================================
-# 7. RENDER ANTARMUKA PENGGUNA
-# ==========================================
+
+
+
+
+# render halaman utama
 try:
   tokenizer, indobert, lstm_model, device, metadata = load_klastra_pipeline(
       MODEL_PATH
@@ -554,7 +545,7 @@ with st.container(border=True):
     else:
       st.warning("Silakan masukkan teks cerita terlebih dahulu.")
 
-# --- RESULT CARD ---
+# RESULT CARD 
 if st.session_state.hasil_prediksi:
   probs = st.session_state.hasil_prediksi
   sorted_probs = sorted(probs.items(), key=lambda x: x[1], reverse=True)
