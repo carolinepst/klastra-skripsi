@@ -132,6 +132,35 @@ div[data-testid="stPopover"] > button:hover {
     background-color: #EEF2FF !important;
 }
 
+/* Popover Body (Kotak Spesifikasi Model) */
+div[data-testid="stPopoverBody"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 16px !important;
+    padding: 18px 20px !important;
+    box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.14) !important;
+}
+
+div[data-testid="stPopoverBody"] p {
+    color: #334155 !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+}
+
+div[data-testid="stPopoverBody"] strong {
+    color: #0A1445 !important;
+}
+
+div[data-testid="stPopoverBody"] code {
+    background-color: #EEF2FF !important;
+    color: #10216B !important;
+    border: 1px solid #C7D2FE !important;
+    padding: 2px 6px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+}
+
+
 /* Text Area */
 textarea {
     border-radius: 14px !important;
